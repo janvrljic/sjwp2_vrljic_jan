@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<title>Proizvodi</title>
+</head>
+<body>
+<h1>Popis proizvoda</h1>
+<button id="svi">Svi proizvodi</button>
+<button id="skupi">Skuplji od 50 €</button>
+<button id="tehnika">Tehnika</button>
+<div id="popis"></div>
+<p id="nazivi"></p>
+
+<script>
+const proizvodi = [
+    {naziv:"Laptop", cijena:800, kategorija:"Tehnika", stanjeZalihe:5},
+    {naziv:"Miš", cijena:25, kategorija:"Tehnika", stanjeZalihe:12},
+    {naziv:"Tipkovnica", cijena:60, kategorija:"Tehnika", stanjeZalihe:8},
+    {naziv:"Stolica", cijena:90, kategorija:"Namještaj", stanjeZalihe:4},
+    {naziv:"Bilježnica", cijena:4, kategorija:"Školski pribor", stanjeZalihe:30},
+    {naziv:"Monitor", cijena:170, kategorija:"Tehnika", stanjeZalihe:6}
+];
+
+function prikazi(lista) {
+    const popis = document.getElementById("popis");
+    popis.innerHTML = "";
+
+    lista.forEach(function(p) {
+        popis.innerHTML += "<p>" + p.naziv + " - " + p.cijena +
+        " € - " + p.kategorija + " - Zaliha: " + p.stanjeZalihe + "</p>";
+    });
+}
+
+document.getElementById("svi").addEventListener("click", function() {
+    prikazi(proizvodi);
+});
+
+document.getElementById("skupi").addEventListener("click", function() {
+    prikazi(proizvodi.filter(p => p.cijena > 50));
+});
+
+document.getElementById("tehnika").addEventListener("click", function() {
+    prikazi(proizvodi.filter(p => p.kategorija === "Tehnika"));
+});
+
+const nazivi = proizvodi.map(p => p.naziv);
+document.getElementById("nazivi").textContent = nazivi.join(", ");
+
+prikazi(proizvodi);
+</script>
+</body>
+</html>

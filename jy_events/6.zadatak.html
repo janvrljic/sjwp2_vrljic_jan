@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<title>Evidencija učenika</title>
+</head>
+<body>
+<h1>Evidencija učenika</h1>
+<div id="popis"></div>
+
+<h3>Dodaj ocjenu</h3>
+<select id="odabir"></select>
+<input type="number" id="ocjena" min="1" max="5">
+<button id="dodaj">Dodaj ocjenu</button>
+<p id="poruka"></p>
+
+<script>
+function Ucenik(ime, prezime, razred, ocjene) {
+    this.ime = ime;
+    this.prezime = prezime;
+    this.razred = razred;
+    this.ocjene = ocjene;
+
+    this.izracunajProsjek = function() {
+        if (this.ocjene.length === 0) return 0;
+
+        let zbroj = 0;
+        this.ocjene.forEach(o => zbroj += o);
+        return zbroj / this.ocjene.length;
+    };
+
+    this.dodajOcjenu = function(ocjena) {
+        if (ocjena < 1 || ocjena > 5 || !Number.isInteger(ocjena)) {
+            return false;
+        }
+
+        this.ocjene.push(ocjena);
+        return true;
+    };
+
+    this.prikaziPodatke = function() {
+        return this.ime + " " + this.prezime +
+        " | Razred: " + this.razred +
+        " | Ocjene: " + this.ocjene.join(", ") +
+        " | Prosjek: " + this.izracunajProsjek().toFixed(2);
+    };
+}
+
+const ucenici = [
+    new Ucenik("Luka", "Horvat", "4.a", [4,5,3,4]),
+    new Ucenik("Mia", "Kovač", "3.b", [5,5,4,5]),
+    new Ucenik("Ivan", "Marić", "4.c", [3,4,3,5])
+];
+
+function prikazi() {
+    document.getElementById("popis").innerHTML = "";
+    document.getElementById("odabir").innerHTML = "";
+
+    ucenici.forEach(function(u, i) {
+        document.getElementById("popis").innerHTML +=
+            "<p>" + u.prikaziPodatke() + "</p>";
+
+        const opcija = document.createElement("option");
+        opcija.value = i;
+        opcija.textContent = u.ime + " " + u.prezime;
+        document.getElementById("odabir").appendChild(opcija);
+    });
+}
+
+document.getElementById("dodaj").addEventListener("click", function() {
+    const unos = document.getElementById("ocjena").value;
+    const ocjena = Number(unos);
+    const ucenik = ucenici[Number(document.getElementById("odabir").value)];
+
+    if (unos === "" || !ucenik.dodajOcjenu(ocjena)) {
+        document.getElementById("poruka").textContent = "Ocjena mora biti od 1 do 5!";
+        return;
+    }
+
+    document.getElementById("poruka").textContent = "Ocjena je dodana.";
+    document.getElementById("ocjena").value = "";
+    prikazi();
+});
+
+prikazi();
+</script>
+</body>
+</html>

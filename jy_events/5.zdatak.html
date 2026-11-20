@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<title>Semafor</title>
+<style>
+.krug {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: gray;
+    margin: 10px;
+}
+</style>
+</head>
+<body>
+<h1>Semafor</h1>
+<div id="crveno" class="krug"></div>
+<div id="zuto" class="krug"></div>
+<div id="zeleno" class="krug"></div>
+
+<button id="ukljuci">Uključi</button>
+<button id="iskljuci">Isključi</button>
+<button data-boja="crvena">Crveno</button>
+<button data-boja="zuta">Žuto</button>
+<button data-boja="zelena">Zeleno</button>
+<p id="stanje"></p>
+
+<script>
+const semafor = {
+    boja: "nema",
+    trajanje: 3,
+    ukljucen: false,
+
+    promijeniBoju(novaBoja) {
+        if (!this.ukljucen) {
+            alert("Semafor je isključen!");
+            return;
+        }
+
+        this.boja = novaBoja;
+        this.prikaziStanje();
+    },
+
+    ukljuci() {
+        this.ukljucen = true;
+        this.prikaziStanje();
+    },
+
+    iskljuci() {
+        this.ukljucen = false;
+        this.boja = "nema";
+        this.prikaziStanje();
+    },
+
+    prikaziStanje() {
+        document.getElementById("crveno").style.background =
+            this.ukljucen && this.boja === "crvena" ? "red" : "gray";
+
+        document.getElementById("zuto").style.background =
+            this.ukljucen && this.boja === "zuta" ? "yellow" : "gray";
+
+        document.getElementById("zeleno").style.background =
+            this.ukljucen && this.boja === "zelena" ? "green" : "gray";
+
+        document.getElementById("stanje").textContent =
+            this.ukljucen ? "Uključen: " + this.boja : "Isključen";
+    }
+};
+
+document.getElementById("ukljuci").addEventListener("click", function() {
+    semafor.ukljuci();
+});
+
+document.getElementById("iskljuci").addEventListener("click", function() {
+    semafor.iskljuci();
+});
+
+document.querySelectorAll("[data-boja]").forEach(function(gumb) {
+    gumb.addEventListener("click", function() {
+        semafor.promijeniBoju(gumb.dataset.boja);
+    });
+});
+
+semafor.prikaziStanje();
+</script>
+</body>
+</html>
