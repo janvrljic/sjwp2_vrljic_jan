@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Background Color Changer</title>
+    <style>
+      body {
+        background-color: #ff414b;
+        font-family: Arial;
+        text-align: center;
+        padding-top: 150px;
+      }
+
+      h1 {
+        font-size: 40px;
+        color: #5b1018;
+      }
+
+      button {
+        padding: 15px 25px;
+        background: black;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>BACKGROUND COLOR CHANGER</h1>
+    <button onclick="promijeniBoju()">CHANGE BACKGROUND</button>
+
+    <script>
+      function promijeniBoju() {
+        let boje = ["red", "blue", "green", "yellow", "purple", "orange"];
+        let broj = Math.floor(Math.random() * boje.length);
+        document.body.style.backgroundColor = boje[broj];
+      }
+    </script>
+  </body>
+</html>

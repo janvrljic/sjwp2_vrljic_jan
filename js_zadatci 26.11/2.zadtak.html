@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Letter Counter</title>
+    <style>
+      body {
+        background-color: #b7cbe8;
+        font-family: Arial;
+        text-align: center;
+        padding-top: 150px;
+      }
+
+      h1 {
+        color: #5b1018;
+        font-size: 40px;
+      }
+
+      input {
+        padding: 12px;
+        width: 250px;
+      }
+
+      p {
+        color: black;
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>LETTER COUNTER</h1>
+
+    <input
+      type="text"
+      id="tekst"
+      placeholder="Upiši neki tekst..."
+      oninput="brojiSlova()"
+    />
+
+    <p id="rezultat">Letter Count: 0</p>
+
+    <script>
+      function brojiSlova() {
+        let tekst = document.getElementById("tekst").value;
+        let broj = tekst.replace(/\s/g, "").length;
+
+        document.getElementById("rezultat").innerHTML = "Letter Count: " + broj;
+      }
+    </script>
+  </body>
+</htm
+
