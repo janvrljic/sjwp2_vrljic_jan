@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Promjena teksta</title>
+</head>
+<body>
+
+<h1 id="naslov">Moj tekst</h1>
+
+<p id="tekst" style="font-size: 20px;">
+    Učim JavaScript i DOM manipulaciju.
+</p>
+
+<button id="povecaj">Povećaj</button>
+<button id="smanji">Smanji</button>
+<button id="podebljaj">Podebljaj</button>
+<button id="boja">Promijeni boju</button>
+<button id="reset">Reset</button>
+
+<script>
+let tekst = document.getElementById("tekst");
+let velicina = 20;
+let podebljan = false;
+
+document.getElementById("povecaj").addEventListener("click", function() {
+    velicina += 2;
+    tekst.style.fontSize = velicina + "px";
+});
+
+document.getElementById("smanji").addEventListener("click", function() {
+    velicina -= 2;
+    tekst.style.fontSize = velicina + "px";
+});
+
+document.getElementById("podebljaj").addEventListener("click", function() {
+    podebljan = !podebljan;
+
+    if (podebljan) {
+        tekst.style.fontWeight = "bold";
+    } else {
+        tekst.style.fontWeight = "normal";
+    }
+});
+
+document.getElementById("boja").addEventListener("click", function() {
+    tekst.style.color = "blue";
+});
+
+document.getElementById("reset").addEventListener("click", function() {
+    velicina = 20;
+    podebljan = false;
+
+    tekst.style.fontSize = "20px";
+    tekst.style.fontWeight = "normal";
+    tekst.style.color = "black";
+});
+</script>
+
+</body>
+</html>

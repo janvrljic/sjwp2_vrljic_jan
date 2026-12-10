@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generator boja</title>
+</head>
+<body>
+
+<h1>Generator boja</h1>
+<h2 id="kod">Boja: #FFFFFF</h2>
+<p id="broj">Broj generiranih boja: 0</p>
+
+<button id="generiraj">Generiraj boju</button>
+<button id="vrati">Vrati početnu boju</button>
+
+<script>
+let broj = 0;
+
+document.getElementById("generiraj").addEventListener("click", function() {
+    let boja = "#";
+
+    let znakovi = "0123456789ABCDEF";
+
+    for (let i = 0; i < 6; i++) {
+        boja += znakovi[Math.floor(Math.random() * 16)];
+    }
+
+    document.body.style.backgroundColor = boja;
+    document.getElementById("kod").textContent = "Boja: " + boja;
+
+    broj++;
+
+    document.getElementById("broj").textContent =
+        "Broj generiranih boja: " + broj;
+});
+
+document.getElementById("vrati").addEventListener("click", function() {
+    document.body.style.backgroundColor = "white";
+    document.getElementById("kod").textContent = "Boja: #FFFFFF";
+});
+</script>
+
+</body>
+</html>

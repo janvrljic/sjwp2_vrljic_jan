@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bodovi</title>
+</head>
+<body>
+
+<h1>Broj bodova: <span id="bodovi">50</span></h1>
+<h2 id="poruka"></h2>
+
+<button id="dodaj">Dodaj bodove</button>
+<button id="oduzmi">Oduzmi bodove</button>
+<button id="reset">Reset</button>
+
+<script>
+let bodovi = 50;
+
+function prikazi() {
+    document.getElementById("bodovi").textContent = bodovi;
+
+    if (bodovi < 20) {
+        document.getElementById("bodovi").style.color = "red";
+    } else {
+        document.getElementById("bodovi").style.color = "green";
+    }
+
+    if (bodovi >= 100) {
+        document.getElementById("poruka").textContent = "Odličan rezultat!";
+    } else {
+        document.getElementById("poruka").textContent = "";
+    }
+}
+
+document.getElementById("dodaj").addEventListener("click", function() {
+    bodovi += 10;
+    prikazi();
+});
+
+document.getElementById("oduzmi").addEventListener("click", function() {
+    bodovi -= 5;
+    prikazi();
+});
+
+document.getElementById("reset").addEventListener("click", function() {
+    bodovi = 50;
+    prikazi();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pametni sat</title>
+</head>
+<body>
+
+<h1>Pametni sat</h1>
+<p id="prikaz"></p>
+
+<button id="ukljuci">Uključi</button>
+<button id="iskljuci">Isključi</button>
+<button id="vrijeme">Promijeni vrijeme</button>
+<button id="napuni">Napuni bateriju</button>
+
+<script>
+let sat = {
+    marka: "Samsung",
+    vrijeme: "12:00",
+    baterija: 50,
+    ukljucen: false,
+
+    ukljuci: function() {
+        this.ukljucen = true;
+    },
+
+    iskljuci: function() {
+        this.ukljucen = false;
+    },
+
+    promijeniVrijeme: function() {
+        this.vrijeme = "15:30";
+    },
+
+    napuni: function() {
+        if (this.baterija <= 90) {
+            this.baterija += 10;
+        } else {
+            this.baterija = 100;
+        }
+    },
+
+    prikazi: function() {
+        document.getElementById("prikaz").textContent =
+            "Marka: " + this.marka +
+            " | Vrijeme: " + this.vrijeme +
+            " | Baterija: " + this.baterija + "%" +
+            " | Uključen: " + this.ukljucen;
+    }
+};
+
+document.getElementById("ukljuci").addEventListener("click", function() {
+    sat.ukljuci();
+    sat.prikazi();
+});
+
+document.getElementById("iskljuci").addEventListener("click", function() {
+    sat.iskljuci();
+    sat.prikazi();
+});
+
+document.getElementById("vrijeme").addEventListener("click", function() {
+    sat.promijeniVrijeme();
+    sat.prikazi();
+});
+
+document.getElementById("napuni").addEventListener("click", function() {
+    sat.napuni();
+    sat.prikazi();
+});
+
+sat.prikazi();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Godišnja doba</title>
+</head>
+<body>
+
+<h1 id="doba">Proljeće</h1>
+
+<button id="pokreni">Pokreni</button>
+<button id="zaustavi">Zaustavi</button>
+
+<script>
+let doba = 0;
+let timer;
+let aktivan = false;
+
+let nazivi = ["Proljeće", "Ljeto", "Jesen", "Zima"];
+
+let boje = ["lightgreen", "yellow", "orange", "lightblue"];
+
+function promijeni() {
+    if (aktivan == false) {
+        return;
+    }
+
+    document.getElementById("doba").textContent = nazivi[doba];
+    document.body.style.backgroundColor = boje[doba];
+
+    doba++;
+
+    if (doba > 3) {
+        doba = 0;
+    }
+
+    timer = setTimeout(promijeni, 3000);
+}
+
+document.getElementById("pokreni").addEventListener("click", function() {
+    if (aktivan == false) {
+        aktivan = true;
+        promijeni();
+    }
+});
+
+document.getElementById("zaustavi").addEventListener("click", function() {
+    aktivan = false;
+    clearTimeout(timer);
+});
+</script>
+
+</body>
+</html>

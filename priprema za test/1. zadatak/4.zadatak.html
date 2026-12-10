@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Punjenje baterije</title>
+</head>
+<body>
+
+<h1>Punjenje baterije</h1>
+<h2 id="postotak">0%</h2>
+<h3 id="poruka"></h3>
+
+<button id="pokreni">Pokreni punjenje</button>
+<button id="zaustavi">Zaustavi punjenje</button>
+<button id="reset">Reset</button>
+
+<script>
+let baterija = 0;
+let timer;
+let aktivan = false;
+
+function puni() {
+    if (aktivan == false) {
+        return;
+    }
+
+    baterija += 10;
+
+    document.getElementById("postotak").textContent = baterija + "%";
+
+    if (baterija >= 100) {
+        baterija = 100;
+        document.getElementById("postotak").textContent = "100%";
+        document.getElementById("poruka").textContent =
+            "Baterija je napunjena!";
+
+        aktivan = false;
+    } else {
+        timer = setTimeout(puni, 1000);
+    }
+}
+
+document.getElementById("pokreni").addEventListener("click", function() {
+    if (aktivan == false && baterija < 100) {
+        aktivan = true;
+        document.getElementById("poruka").textContent = "";
+        puni();
+    }
+});
+
+document.getElementById("zaustavi").addEventListener("click", function() {
+    aktivan = false;
+    clearTimeout(timer);
+});
+
+document.getElementById("reset").addEventListener("click", function() {
+    aktivan = false;
+    clearTimeout(timer);
+
+    baterija = 0;
+
+    document.getElementById("postotak").textContent = "0%";
+    document.getElementById("poruka").textContent = "";
+});
+</script>
+
+</body>
+</html>

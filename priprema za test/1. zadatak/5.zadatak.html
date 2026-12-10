@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pogodi riječ</title>
+</head>
+<body>
+
+<h1>Pogodi skrivenu riječ</h1>
+
+<h2 id="rijec">_ _ _ _</h2>
+
+<input type="text" id="slovo" maxlength="1" placeholder="Upiši slovo">
+
+<button id="provjeri">Provjeri</button>
+<button id="nova">Nova igra</button>
+
+<p id="poruka"></p>
+<p id="pokusaji">Pogrešni pokušaji: 0/6</p>
+
+<script>
+let igra = {
+    rijec: "KRUHA",
+    pogodenaSlova: [],
+    pogresni: 0,
+    gotovo: false,
+
+    provjeri: function(slovo) {
+        slovo = slovo.toUpperCase();
+
+        if (this.pogodenaSlova.includes(slovo)) {
+            return "To slovo je već uneseno!";
+        }
+
+        if (this.rijec.includes(slovo)) {
+            this.pogodenaSlova.push(slovo);
+            return "Točno slovo!";
+        } else {
+            this.pogresni++;
+            return "Pogrešno slovo!";
+        }
+    },
+
+    prikazi: function() {
+        let prikaz = "";
+
+        for (let i = 0; i < this.rijec.length; i++) {
+            if (this.pogodenaSlova.includes(this.rijec[i])) {
+                prikaz += this.rijec[i] + " ";
+            } else {
+                prikaz += "_ ";
+            }
+        }
+
+        document.getElementById("rijec").textContent = prikaz;
+        document.getElementById("pokusaji").textContent =
+            "Pogrešni pokušaji: " + this.pogresni + "/6";
+    },
+
+    novaIgra: function() {
+        this.rijec = "KRUHA";
+        this.pogodenaSlova = [];
+        this.pogresni = 0;
+        this.gotovo = false;
+    }
+};
+
+document.getElementById("provjeri").addEventListener("click", function() {
+    let slovo = document.getElementById("slovo").value;
+
+    if (igra.gotovo == true) {
+        return;
+    }
+
+    if (slovo == "") {
+        document.getElementById("poruka").textContent =
+            "Unesi slovo!";
+        return;
+    }
+
+    document.getElementById("poruka").textContent =
+        igra.provjeri(slovo);
+
+    igra.prikazi();
+
+    let pogodjeno = true;
+
+    for (let i = 0; i < igra.rijec.length; i++) {
+        if (!igra.pogodenaSlova.includes(igra.rijec[i])) {
+            pogodjeno = false;
+        }
+    }
+
+    if (pogodjeno == true) {
+        igra.gotovo = true;
+        document.getElementById("poruka").textContent =
+            "Pobijedio si!";
+    } else if (igra.pogresni >= 6) {
+        igra.gotovo = true;
+        document.getElementById("poruka").textContent =
+            "Izgubio si! Riječ je bila: " + igra.rijec;
+    }
+
+    document.getElementById("slovo").value = "";
+});
+
+document.getElementById("nova").addEventListener("click", function() {
+    igra.novaIgra();
+
+    document.getElementById("poruka").textContent = "";
+    document.getElementById("slovo").value = "";
+
+    igra.prikazi();
+});
+
+igra.prikazi();
+</script>
+
+</body>
+</html>

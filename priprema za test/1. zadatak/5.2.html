@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Igra reakcije</title>
+
+    <style>
+        #kvadrat {
+            width: 80px;
+            height: 80px;
+            background-color: red;
+            position: absolute;
+            display: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Test reakcije</h1>
+
+<button id="pokreni">Pokreni</button>
+
+<h2 id="poruka">Klikni Pokreni!</h2>
+<p id="vrijeme">Vrijeme reakcije: -</p>
+<p id="najbolje">Najbolje vrijeme: -</p>
+
+<div id="kvadrat"></div>
+
+<script>
+let igra = {
+    vrijemePocetka: 0,
+    najboljeVrijeme: null,
+    aktivan: false,
+    timer: null,
+
+    pokreni: function() {
+        this.aktivan = true;
+
+        document.getElementById("poruka").textContent =
+            "Čekaj da se pojavi kvadrat!";
+
+        document.getElementById("kvadrat").style.display = "none";
+
+        let cekanje = Math.floor(Math.random() * 3000) + 2000;
+
+        this.timer = setTimeout(function() {
+            let kvadrat = document.getElementById("kvadrat");
+
+            kvadrat.style.left = Math.random() * 300 + "px";
+            kvadrat.style.top = Math.random() * 200 + 150 + "px";
+
+            kvadrat.style.display = "block";
+
+            igra.vrijemePocetka = Date.now();
+
+            document.getElementById("poruka").textContent =
+                "KLIKNI KVADRAT!";
+        }, cekanje);
+    },
+
+    klik: function() {
+        let rezultat = Date.now() - this.vrijemePocetka;
+
+        document.getElementById("vrijeme").textContent =
+            "Vrijeme reakcije: " + rezultat + " ms";
+
+        if (this.najboljeVrijeme == null ||
+            rezultat < this.najboljeVrijeme) {
+
+            this.najboljeVrijeme = rezultat;
+
+            document.getElementById("najbolje").textContent =
+                "Najbolje vrijeme: " + rezultat + " ms";
+        }
+
+        document.getElementById("poruka").textContent =
+            "Bravo! Uspio si!";
+
+        document.getElementById("kvadrat").style.display = "none";
+
+        this.aktivan = false;
+    }
+};
+
+document.getElementById("pokreni").addEventListener("click", function() {
+    clearTimeout(igra.timer);
+
+    igra.aktivan = false;
+
+    document.getElementById("kvadrat").style.display = "none";
+
+    igra.pokreni();
+});
+
+document.getElementById("kvadrat").addEventListener("click", function() {
+    if (igra.aktivan == true) {
+        igra.klik();
+    }
+});
+
+document.body.addEventListener("click", function(event) {
+    if (igra.aktivan == true &&
+        event.target.id != "pokreni" &&
+        event.target.id != "kvadrat") {
+
+        if (document.getElementById("kvadrat").style.display == "none") {
+            clearTimeout(igra.timer);
+            igra.aktivan = false;
+
+            document.getElementById("poruka").textContent = "Prerano!";
+        }
+    }
+});
+</script>
+
+</body>
+</html>

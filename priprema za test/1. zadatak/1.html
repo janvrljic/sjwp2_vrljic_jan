@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ventilator</title>
+</head>
+<body>
+
+<h1>Kontrola ventilatora</h1>
+<h2 id="stanje">Ventilator je isključen</h2>
+<p id="brzina">Brzina: 0</p>
+<p id="tipka">Pritisnuta tipka: -</p>
+
+<button id="ukljuci">Uključi</button>
+<button id="iskljuci">Isključi</button>
+<button id="promijeni">Promijeni brzinu</button>
+
+<script>
+let brzina = 0;
+
+document.getElementById("ukljuci").addEventListener("click", function() {
+    document.getElementById("stanje").textContent = "Ventilator je uključen";
+});
+
+document.getElementById("iskljuci").addEventListener("click", function() {
+    document.getElementById("stanje").textContent = "Ventilator je isključen";
+    brzina = 0;
+    document.getElementById("brzina").textContent = "Brzina: 0";
+});
+
+document.getElementById("promijeni").addEventListener("click", function() {
+    brzina++;
+
+    if (brzina > 3) {
+        brzina = 1;
+    }
+
+    document.getElementById("brzina").textContent = "Brzina: " + brzina;
+});
+
+document.addEventListener("keydown", function(event) {
+    document.getElementById("tipka").textContent =
+        "Pritisnuta tipka: " + event.key;
+
+    if (event.key == "a") {
+        document.getElementById("stanje").textContent = "Ventilator je uključen";
+    } else if (event.key == "s") {
+        document.getElementById("stanje").textContent = "Ventilator je isključen";
+        brzina = 0;
+        document.getElementById("brzina").textContent = "Brzina: 0";
+    } else if (event.key == "d") {
+        brzina++;
+        if (brzina > 3) brzina = 1;
+
+        document.getElementById("brzina").textContent = "Brzina: " + brzina;
+    }
+});
+</script>
+
+</body>
+</html>
