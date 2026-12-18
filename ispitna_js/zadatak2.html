@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>promjena velicine teksta sa mogucnosti vracanja na staro</title>
+</head>
+<body>
+    <h1 id="naslov">Promjena veličine teksta</h1>
+    <button id="povecaj">Povećaj</button>
+    <button id="smanji">Smanji</button>
+    <button id="vrati">Vrati</button>
+    
+
+    <script>
+        const naslov = document.getElementById("naslov");
+        const povecajButton = document.getElementById("povecaj");
+        const smanjiButton = document.getElementById("smanji");
+        const vratiButton = document.getElementById("vrati")
+
+        let velicinaTeksta = 24; 
+
+        povecajButton.addEventListener("click", () => {
+            velicinaTeksta += 2; 
+            naslov.style.fontSize = velicinaTeksta + "px";
+        });
+
+        smanjiButton.addEventListener("click", () => {
+            velicinaTeksta -= 2; 
+            naslov.style.fontSize = velicinaTeksta + "px";
+        });
+        vratiButton.addEventListener("click", () => {
+            velicinaTeksta = 24;
+            naslov.style.fontSize = velicinaTeksta + "px";
+        });
+
+        
+    
+    </script>
+</body>
+</html>
